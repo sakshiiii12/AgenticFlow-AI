@@ -1,4 +1,5 @@
 from fastapi import FastAPI
+from app.schemas.lead import LeadCreate
 
 app = FastAPI(
     title="AgenticFlow AI",
@@ -17,4 +18,11 @@ def home():
 def health_check():
     return {
         "status":"healthy"
+    }
+
+@app.post("/leads/intake")
+def intake_lead(lead: LeadCreate):
+    return {
+        "message": "Lead received successfully",
+        "lead":lead.model_dump()
     }
